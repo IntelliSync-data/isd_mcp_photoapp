@@ -7,6 +7,7 @@
     'data': [
         'security/isd_mcp_security.xml',
         'security/ir.model.access.csv',
+        'views/isd_mcp_token_views.xml',
         'views/isd_mcp_config_views.xml',
         'views/isd_mcp_group_views.xml',
         'views/isd_mcp_photo_app_views.xml',

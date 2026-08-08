@@ -24,7 +24,7 @@ class IsdMcpSyncWizard(models.TransientModel):
 
     def action_sync(self):
         self.ensure_one()
-        config = self.env['isd.mcp.config'].get_config()
+        config = self.env['isd.mcp.photoapp.config'].get_config()
         messages = []
 
         if self.sync_groups:

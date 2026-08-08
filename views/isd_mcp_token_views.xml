@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_isd_mcp_photoapp_token_list" model="ir.ui.view">
+        <field name="name">isd.mcp.photoapp.token.list</field>
+        <field name="model">isd.mcp.photoapp.token</field>
+        <field name="arch" type="xml">
+            <list string="MCP Tokens">
+                <field name="name"/>
+                <field name="expires_date"/>
+                <field name="status"/>
+                <field name="is_active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_isd_mcp_photoapp_token_form" model="ir.ui.view">
+        <field name="name">isd.mcp.photoapp.token.form</field>
+        <field name="model">isd.mcp.photoapp.token</field>
+        <field name="arch" type="xml">
+            <form string="MCP Token">
+                <header>
+                    <button name="action_generate_token" string="Generate Token"
+                            type="object" class="btn-primary"
+                            invisible="token != False"/>
+                    <button name="action_revoke" string="Vô hiệu hoá"
+                            type="object" class="btn-danger"
+                            invisible="not is_active"
+                            confirm="Bạn có chắc muốn vô hiệu hoá token này?"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Thông tin">
+                            <field name="name"/>
+                            <field name="expires_date"/>
+                            <field name="is_active"/>
+                            <field name="status" readonly="1"/>
+                        </group>
+                        <group string="Token" invisible="not token">
+                            <field name="token" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="MCP URL (copy để gắn vào Claude)" invisible="not token">
+                        <field name="mcp_url" readonly="1" widget="CopyClipboardChar"/>
+                    </group>
+                    <group invisible="not token">
+                        <div class="alert alert-info" role="alert">
+                            <strong>Cách gắn vào Claude Code:</strong><br/>
+                            Thêm vào file <code>~/.claude/settings.json</code>:
+                            <pre>{
+  "mcpServers": {
+    "photoapp": {
+      "command": "npx",
+      "args": ["-y", "@anthropic-ai/mcp-client-sse", "<field name="mcp_url"/>"]
+    }
+  }
+}</pre>
+                            Hoặc gắn trực tiếp SSE URL vào Claude Desktop.
+                        </div>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_isd_mcp_photoapp_token" model="ir.actions.act_window">
+        <field name="name">MCP Tokens</field>
+        <field name="res_model">isd.mcp.photoapp.token</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

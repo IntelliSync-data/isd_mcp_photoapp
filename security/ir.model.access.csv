@@ -1,5 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_isd_mcp_config_admin,isd.mcp.config admin,model_isd_mcp_config,base.group_system,1,1,1,1
+access_isd_mcp_config_admin,isd.mcp.photoapp.config admin,model_isd_mcp_photoapp_config,base.group_system,1,1,1,1
 access_isd_mcp_group_user,isd.mcp.group user,model_isd_mcp_group,group_isd_mcp_user,1,0,0,0
 access_isd_mcp_group_manager,isd.mcp.group manager,model_isd_mcp_group,group_isd_mcp_manager,1,1,1,1
 access_isd_mcp_photo_app_user,isd.mcp.photo.app user,model_isd_mcp_photo_app,group_isd_mcp_user,1,0,0,0
@@ -7,3 +7,4 @@ access_isd_mcp_photo_app_manager,isd.mcp.photo.app manager,model_isd_mcp_photo_a
 access_isd_mcp_transaction_user,isd.mcp.transaction user,model_isd_mcp_transaction,group_isd_mcp_user,1,0,0,0
 access_isd_mcp_transaction_manager,isd.mcp.transaction manager,model_isd_mcp_transaction,group_isd_mcp_manager,1,1,1,1
 access_isd_mcp_sync_wizard_manager,isd.mcp.sync.wizard manager,model_isd_mcp_sync_wizard,group_isd_mcp_manager,1,1,1,1
+access_isd_mcp_photoapp_token_admin,isd.mcp.photoapp.token admin,model_isd_mcp_photoapp_token,base.group_system,1,1,1,1

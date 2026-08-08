@@ -2,7 +2,7 @@
 <odoo>
     <!-- Menu gốc -->
     <menuitem id="menu_isd_mcp_root"
-              name="PhotoApp"
+              name="ISD MCP PhotoApp"
               sequence="90"
               web_icon="isd_mcp_photoapp,static/description/icon.png"/>
 
@@ -56,5 +56,12 @@
               parent="menu_isd_mcp_settings"
               action="action_isd_mcp_config"
               sequence="10"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_isd_mcp_token"
+              name="MCP Tokens"
+              parent="menu_isd_mcp_settings"
+              action="action_isd_mcp_photoapp_token"
+              sequence="20"
               groups="base.group_system"/>
 </odoo>

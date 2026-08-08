@@ -9,7 +9,7 @@ _logger = logging.getLogger(__name__)
 
 
 class IsdMcpConfig(models.Model):
-    _name = 'isd.mcp.config'
+    _name = 'isd.mcp.photoapp.config'
     _description = 'PhotoApp Backend Configuration'
 
     name = fields.Char(string='Tên cấu hình', default='PhotoApp Config', required=True)
@@ -105,7 +105,7 @@ class IsdMcpConfig(models.Model):
     def _get_headers(self):
         token = self._get_valid_token()
         return {
-            'Authorization': f'Bearer {token}',
+            'Authorization': token,
             'Content-Type': 'application/json',
         }
 
@@ -151,4 +151,12 @@ class IsdMcpConfig(models.Model):
             raise UserError(
                 'Chưa cấu hình PhotoApp backend. Vui lòng vào PhotoApp > Cấu hình.'
             )
+        return config
+
+    @api.model
+    def get_singleton(self):
+        """Trả về record config duy nhất, tạo mới nếu chưa có."""
+        config = self.search([], limit=1)
+        if not config:
+            config = self.create({'name': 'PhotoApp Config', 'backend_url': '', 'api_username': '', 'api_password': ''})
         return config
