@@ -1,7 +1,7 @@
 {
     'name': 'ISD MCP PhotoApp',
     'version': '18.0.1.0.0',
-    'category': 'Tools',
+    'category': 'ISD Modules',
     'summary': 'Kết nối và đồng bộ dữ liệu từ hệ thống PhotoApp',
     'depends': ['base', 'web'],
     'data': [
