@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu gốc -->
+    <menuitem id="menu_isd_mcp_root"
+              name="PhotoApp"
+              sequence="90"
+              web_icon="isd_mcp_photoapp,static/description/icon.png"/>
+
+    <!-- Menu chính -->
+    <menuitem id="menu_isd_mcp_main"
+              name="Dữ liệu"
+              parent="menu_isd_mcp_root"
+              sequence="10"/>
+
+    <menuitem id="menu_isd_mcp_group"
+              name="Khu vực"
+              parent="menu_isd_mcp_main"
+              action="action_isd_mcp_group"
+              sequence="10"/>
+
+    <menuitem id="menu_isd_mcp_photo_app"
+              name="Máy chụp ảnh"
+              parent="menu_isd_mcp_main"
+              action="action_isd_mcp_photo_app"
+              sequence="20"/>
+
+    <menuitem id="menu_isd_mcp_transaction"
+              name="Giao dịch"
+              parent="menu_isd_mcp_main"
+              action="action_isd_mcp_transaction"
+              sequence="30"/>
+
+    <!-- Menu công cụ -->
+    <menuitem id="menu_isd_mcp_tools"
+              name="Công cụ"
+              parent="menu_isd_mcp_root"
+              sequence="20"
+              groups="isd_mcp_photoapp.group_isd_mcp_manager"/>
+
+    <menuitem id="menu_isd_mcp_sync"
+              name="Đồng bộ dữ liệu"
+              parent="menu_isd_mcp_tools"
+              action="action_isd_mcp_sync_wizard"
+              sequence="10"
+              groups="isd_mcp_photoapp.group_isd_mcp_manager"/>
+
+    <!-- Menu cài đặt -->
+    <menuitem id="menu_isd_mcp_settings"
+              name="Cài đặt"
+              parent="menu_isd_mcp_root"
+              sequence="99"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_isd_mcp_config"
+              name="Cấu hình Backend"
+              parent="menu_isd_mcp_settings"
+              action="action_isd_mcp_config"
+              sequence="10"
+              groups="base.group_system"/>
+</odoo>

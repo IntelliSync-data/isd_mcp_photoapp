@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_isd_mcp_sync_wizard_form" model="ir.ui.view">
+        <field name="name">isd.mcp.sync.wizard.form</field>
+        <field name="model">isd.mcp.sync.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Đồng bộ dữ liệu PhotoApp">
+                <group string="Chọn dữ liệu cần đồng bộ">
+                    <field name="sync_groups"/>
+                    <field name="sync_photo_apps"/>
+                    <field name="sync_transactions"/>
+                </group>
+                <group string="Khoảng thời gian (chỉ cần khi đồng bộ giao dịch)"
+                      invisible="not sync_transactions">
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                </group>
+                <group string="Kết quả" invisible="state == 'draft'">
+                    <field name="result_message" readonly="1" nolabel="1"/>
+                </group>
+                <footer>
+                    <button name="action_sync" string="Đồng bộ ngay"
+                            type="object" class="btn-primary"
+                            invisible="state == 'done'"/>
+                    <button string="Đóng" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_isd_mcp_sync_wizard" model="ir.actions.act_window">
+        <field name="name">Đồng bộ dữ liệu</field>
+        <field name="res_model">isd.mcp.sync.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

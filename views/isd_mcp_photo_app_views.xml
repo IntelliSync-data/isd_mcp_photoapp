@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_isd_mcp_photo_app_list" model="ir.ui.view">
+        <field name="name">isd.mcp.photo.app.list</field>
+        <field name="model">isd.mcp.photo.app</field>
+        <field name="arch" type="xml">
+            <list string="Máy chụp ảnh">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="group_id"/>
+                <field name="status"/>
+                <field name="printer_paper_count"/>
+                <field name="transaction_count" string="Giao dịch"/>
+                <field name="last_synced"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_isd_mcp_photo_app_form" model="ir.ui.view">
+        <field name="name">isd.mcp.photo.app.form</field>
+        <field name="model">isd.mcp.photo.app</field>
+        <field name="arch" type="xml">
+            <form string="Máy chụp ảnh">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="external_id" readonly="1"/>
+                            <field name="name"/>
+                            <field name="code" readonly="1"/>
+                            <field name="group_id"/>
+                        </group>
+                        <group>
+                            <field name="status"/>
+                            <field name="max_prints"/>
+                            <field name="printer_paper_count"/>
+                            <field name="last_synced" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Giao dịch">
+                            <field name="transaction_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="payment_provider"/>
+                                    <field name="quantity"/>
+                                    <field name="price"/>
+                                    <field name="real_price"/>
+                                    <field name="status"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_isd_mcp_photo_app" model="ir.actions.act_window">
+        <field name="name">Máy chụp ảnh</field>
+        <field name="res_model">isd.mcp.photo.app</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

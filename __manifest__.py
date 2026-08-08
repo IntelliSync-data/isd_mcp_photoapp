@@ -1,0 +1,20 @@
+{
+    'name': 'ISD MCP PhotoApp',
+    'version': '18.0.1.0.0',
+    'category': 'Tools',
+    'summary': 'Kết nối và đồng bộ dữ liệu từ hệ thống PhotoApp',
+    'depends': ['base', 'web'],
+    'data': [
+        'security/isd_mcp_security.xml',
+        'security/ir.model.access.csv',
+        'views/isd_mcp_config_views.xml',
+        'views/isd_mcp_group_views.xml',
+        'views/isd_mcp_photo_app_views.xml',
+        'views/isd_mcp_transaction_views.xml',
+        'wizards/isd_mcp_sync_wizard_views.xml',
+        'views/isd_mcp_menu.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'license': 'LGPL-3',
+}
